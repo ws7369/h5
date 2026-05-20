@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>信仰之路 · 清风安澜 | 思政沉浸式H5</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #1e0a07;
+            background: linear-gradient(145deg, #2d0f0b 0%, #140604 100%);
+            font-family: 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', 'Playfair Display', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 18px;
+        }
+
+        /* 主容器 —— 长卷画廊风格 */
+        .scroll-masterpiece {
+            max-width: 500px;
+            width: 100%;
+            background: #fffdf9;
+            border-radius: 72px 24px 72px 24px;
+            box-shadow: 0 35px 55px rgba(0, 0, 0, 0.5), 0 0 0 1px #fad29b;
+            overflow-y: auto;
+            overflow-x: hidden;
+            max-height: 90vh;
+            position: relative;
+            scroll-behavior: smooth;
+        }
+
+        /* 定制滚动条 */
+        .scroll-masterpiece::-webkit-scrollbar {
+            width: 4px;
+        }
+        .scroll-masterpiece::-webkit-scrollbar-track {
+            background: #f0e0cf;
+            border-radius: 10px;
+        }
+        .scroll-masterpiece::-webkit-scrollbar-thumb {
+            background: #bc5a42;
+            border-radius: 10px;
+        }
+
+        /* 首屏 · 大观 */
+        .hero-vista {
+            background: linear-gradient(120deg, #b52a1a, #871e12);
+            padding: 42px 24px 38px;
+            text-align: center;
+            border-bottom-left-radius: 60px;
+            border-bottom-right-radius: 60px;
+            position: relative;
+            box-shadow: inset 0 -2px 0 rgba(255,215,140,0.6), 0 12px 25px rgba(0,0,0,0.2);
+        }
+        .hero-vista h1 {
+            font-size: 2.1rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: #fff6e5;
+            text-shadow: 4px 4px 0 #581e14;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .hero-vista h1 span {
+            font-size: 2.2rem;
+        }
+        .hero-sub {
+            margin-top: 18px;
+            background: rgba(255, 235, 190, 0.2);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 6px 26px;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #ffefcf;
+            letter-spacing: 2px;
+        }
+        .hero-quote {
+            margin-top: 22px;
+            font-size: 0.8rem;
+            font-style: italic;
+            color: #ffefcf;
+            border-top: 1px solid rgba(255,215,150,0.5);
+            display: inline-block;
+            padding-top: 12px;
+        }
+
+        /* 精神丰碑 · 三大垂直叙事区块 (完全不同于卡片切换) */
+        .monument-section {
+            padding: 24px 20px 12px;
+        }
+        .monument-block {
+            background: #fffef7;
+            border-radius: 48px;
+            margin-bottom: 28px;
+            padding: 0;
+            overflow: hidden;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05);
+            border: 1px solid #ffe1c4;
+            transition: all 0.2s;
+        }
+        .block-header {
+            padding: 18px 24px 12px;
+            border-bottom: 2px solid #ffddbc;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .block-icon {
+            font-size: 2.4rem;
+        }
+        .block-header h2 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #b54630;
+        }
+        .block-content {
+            padding: 22px 24px 28px;
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: #2f2620;
+        }
+        .block-content p {
+            margin-bottom: 12px;
+        }
+        .block-psalm {
+            background: #fef2e6;
+            border-left: 5px solid #d2694b;
+            border-radius: 28px;
+            padding: 14px 18px;
+            margin: 18px 0 8px;
+            font-weight: 600;
+            color: #6f3f2a;
+        }
+
+        /* 红色专题 特殊纹样 */
+        .block-red .block-header {
+            background: linear-gradient(95deg, #fff0e4, #fffaf2);
+        }
+        .block-lian .block-header {
+            background: linear-gradient(95deg, #f5f0e8, #fffcf5);
+        }
+        .block-security .block-header {
+            background: linear-gradient(95deg, #fef0e8, #fffaf4);
+        }
+
+        /* 横向滑屏故事廊 (廉洁+国安文化长廊) */
+        .story-carousel {
+            margin: 12px 20px 28px;
+            background: #fffbf3;
+            border-radius: 56px;
+            padding: 20px 16px;
+            border: 1px solid #ffebd6;
+        }
+        .carousel-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            font-weight: 800;
+            font-size: 1rem;
+            color: #c45a40;
+            padding-left: 8px;
+        }
+        .horizontal-scroll {
+            display: flex;
+            overflow-x: auto;
+            gap: 18px;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 12px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .horizontal-scroll::-webkit-scrollbar {
+            height: 4px;
+        }
+        .horizontal-scroll::-webkit-scrollbar-track {
+            background: #eedbcb;
+            border-radius: 10px;
+        }
+        .horizontal-scroll::-webkit-scrollbar-thumb {
+            background: #bc5a42;
+            border-radius: 10px;
+        }
+        .story-tile {
+            flex: 0 0 260px;
+            scroll-snap-align: start;
+            background: white;
+            border-radius: 42px;
+            padding: 18px 16px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f7dcbe;
+            transition: transform 0.2s;
+        }
+        .story-tile:active {
+            transform: scale(0.97);
+        }
+        .tile-emoji {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+        .story-tile h4 {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #bc4f38;
+            margin: 6px 0;
+        }
+        .story-tile p {
+            font-size: 0.76rem;
+            color: #7e5c41;
+            line-height: 1.4;
+        }
+
+        /* 箴言卷轴 (动态) */
+        .wisdom-scroll {
+            background: #f2e5d8;
+            margin: 8px 20px 24px;
+            border-radius: 100px;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid #f9dcc0;
+        }
+        .wisdom-icon {
+            font-size: 1.7rem;
+        }
+        .wisdom-text {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #5a3c28;
+            flex: 1;
+            line-height: 1.4;
+        }
+
+        /* 底部留白 */
+        .footer-ethos {
+            text-align: center;
+            padding: 20px 20px 32px;
+            font-size: 0.66rem;
+            color: #b88460;
+            background: #fffbf5;
+            border-top: 1px solid #fae3ce;
+        }
+        .footer-ethos strong {
+            color: #c75a40;
+        }
+
+        /* 装饰光晕 */
+        .scroll-masterpiece::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background: radial-gradient(ellipse at 50% 0%, rgba(235, 100, 60, 0.15), transparent);
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+<div class="scroll-masterpiece" id="scrollApp">
+    <!-- 英雄首屏 -->
+    <div class="hero-vista">
+        <h1>
+            <span>🏮</span> 信仰之路 · 清风安澜
+        </h1>
+        <div class="hero-sub">红色铸魂 | 廉洁固本 | 国安为基</div>
+        <div class="hero-quote">“精神灯塔，照亮复兴征程”</div>
+    </div>
+
+    <!-- 三大精神丰碑 (垂直独立区块，彻底摒弃卡片切换) -->
+    <div class="monument-section">
+        <!-- 红色丰碑 -->
+        <div class="monument-block block-red">
+            <div class="block-header">
+                <div class="block-icon">🔥🔴</div>
+                <h2>红色丰碑 · 信仰永恒</h2>
+            </div>
+            <div class="block-content">
+                <p>红色，是中国共产党和中国人民最鲜亮的底色。从南湖红船到井冈星火，从长征壮歌到开国大典，从改革开放到伟大复兴，红色基因熔铸了不屈的民族脊梁。革命先辈用鲜血和生命书写了“为有牺牲多壮志，敢教日月换新天”的壮丽诗篇。</p>
+                <div class="block-psalm">“我们要铭记光辉历史、传承红色基因，在新的起点上把革命先辈开创的伟大事业不断推向前进。”</div>
+                <p>新时代青年当赓续红色血脉，将爱国情、强国志融入日常奋斗，让红色薪火代代相传，在复兴伟业中绽放青春光芒。</p>
+            </div>
+        </div>
+
+        <!-- 廉洁丰碑 -->
+        <div class="monument-block block-lian">
+            <div class="block-header">
+                <div class="block-icon">🌿⚖️</div>
+                <h2>廉洁风骨 · 正气乾坤</h2>
+            </div>
+            <div class="block-content">
+                <p>廉洁，是中华民族的传统美德，更是共产党人的政治本色。从“不持一砚归”的包拯到“一钱太守”刘宠，从周恩来总理“三付饭费”到焦裕禄同志带病工作、从不搞特殊，廉洁故事跨越时空，清风正气历久弥新。</p>
+                <div class="block-psalm">“一丝一粒，我之名节；一厘一毫，民之脂膏。” 廉洁文化建设重在正心明道、怀德自重。</div>
+                <p>新时代全面从严治党，一体推进不敢腐、不能腐、不想腐，廉洁文化如春风化雨，浸润着政治生态和社会风气。公私分明、崇廉拒腐已成为社会新风尚，让清廉成为青春最厚重的底色。</p>
+            </div>
+        </div>
+
+        <!-- 国家安全丰碑 -->
+        <div class="monument-block block-security">
+            <div class="block-header">
+                <div class="block-icon">🛡️🏛️</div>
+                <h2>国安长城 · 众志成城</h2>
+            </div>
+            <div class="block-content">
+                <p>国家安全是安邦定国的重要基石，是人民幸福安康的根本保障。总体国家安全观涵盖政治、国土、军事、经济、文化、科技、网络、生态等二十余个领域，构筑起维护国家安全的铜墙铁壁。</p>
+                <div class="block-psalm">“国家安全是头等大事，维护国家安全是全党全国人民的共同责任。”</div>
+                <p>从边防哨所的默默坚守到反奸防谍的隐蔽战线，从数据安全到生态安全，每个人都与国家安危紧密相连。增强忧患意识，提高防范能力，保守国家秘密，共筑反奸防谍的钢铁长城。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 廉洁+国安 横向故事长廊（原创滑动故事） -->
+    <div class="story-carousel">
+        <div class="carousel-label">
+            <span>✨📖</span> 清风廉韵 · 国安印记
+        </div>
+        <div class="horizontal-scroll" id="storyScroll">
+            <!-- 故事卡片会由js动态注入 以保证原创性，但也支持直接硬编码 -->
+        </div>
+        <div style="text-align: right; font-size: 0.6rem; color:#b48462; margin-top: 12px; padding-right: 6px;">← 滑动浏览更多 →</div>
+    </div>
+
+    <!-- 动态箴言轮转器 -->
+    <div class="wisdom-scroll">
+        <div class="wisdom-icon">📜✨</div>
+        <div class="wisdom-text" id="rotatingWisdom">廉以修身，国安在心，红色基因代代相传。</div>
+    </div>
+
+    <div class="footer-ethos">
+        <strong># 赓续红色血脉 · 弘扬廉洁文化 · 筑牢国家安全防线 #</strong><br>
+        思政铸魂育人，担当时代使命
+    </div>
+</div>
+
+<script>
+    // ------------------------------------------------------------
+    // 原创思政内容：廉洁文化+国家安全故事库 (横向滑动卡片)
+    // 无答题，纯粹沉浸阅读，与众不同的故事叙述
+    // ------------------------------------------------------------
+    const cultureStories = [
+        {
+            emoji: "🍃📜",
+            title: "杨震·四知拒金",
+            desc: "东汉杨震暮夜却金，以‘天知、地知、你知、我知’拒腐，成为千古廉洁典范，警醒后人慎独慎微。"
+        },
+        {
+            emoji: "🛡️🔍",
+            title: "隐蔽战线·无名丰碑",
+            desc: "国家安全战线上，无数无名英雄默默守护国家机密，他们是‘刀尖上的舞者’，筑牢国安防线。"
+        },
+        {
+            emoji: "🌾⚖️",
+            title: "周恩来·廉洁典范",
+            desc: "周恩来总理一生艰苦朴素，睡衣补了又补，从不私用公车，展现了共产党人廉洁奉公的崇高风范。"
+        },
+        {
+            emoji: "🌐🔒",
+            title: "网络安全·人民防线",
+            desc: "不点击不明链接，不泄露敏感信息，防范网络间谍，守护数字时代的国家安全，从点滴做起。"
+        },
+        {
+            emoji: "📖🎋",
+            title: "于谦·两袖清风",
+            desc: "明代名臣于谦‘粉骨碎身浑不怕，要留清白在人间’，以诗明志，廉洁精神光耀后世。"
+        },
+        {
+            emoji: "🏞️🇨🇳",
+            title: "国土安全·寸土不让",
+            desc: "捍卫国家主权与领土完整，边防战士用青春守护国门，全民共筑固若金汤的安全屏障。"
+        },
+        {
+            emoji: "🌸⚜️",
+            title: "焦裕禄·廉洁丰碑",
+            desc: "焦裕禄同志艰苦朴素，从不搞特殊化，他的藤椅破了又补，彰显共产党人廉洁奉公的公仆本色。"
+        }
+    ];
+
+    // 箴言库 (原创融合三大方向)
+    const wisdomLibrary = [
+        "红色基因融入血脉，廉洁清风吹拂心田，国家安全重于泰山。",
+        "不忘来时路，走好新征程；清正廉洁守初心，国安民安万事兴。",
+        "信仰之炬永不熄灭，廉洁之德代代相传，国安之盾众志成城。",
+        "革命精神历久弥新，廉洁奉公浩然正气，国家安全匹夫有责。",
+        "赓续红色血脉，涵养廉洁文化，筑牢国安防线，同筑复兴梦想。",
+        "权力不可任性，廉洁不可抛却；国安不可懈怠，初心不可辜负。",
+        "以史为鉴守清廉，以心为镜护国安，以红铸魂强信仰。",
+        "每寸山河皆心血，每份清廉是根基，每位公民皆卫士。",
+        "清白做人，干净做事；守护秘密，保卫家国。",
+        "红心向党，廉洁修身，安邦兴国，吾辈担当。",
+        "清风两袖朝天去，免得闾阎话短长；国安民安方为福，初心不改续华章。"
+    ];
+
+    // 渲染横向滚动故事卡片
+    function renderStoryTiles() {
+        const container = document.getElementById('storyScroll');
+        if (!container) return;
+        let html = '';
+        cultureStories.forEach(story => {
+            html += `
+                <div class="story-tile">
+                    <div class="tile-emoji">${story.emoji}</div>
+                    <h4>${story.title}</h4>
+                    <p>${story.desc}</p>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    }
+
+    // 动态格言轮转
+    let currentWisdomIndex = 0;
+    let wisdomInterval = null;
+    const wisdomSpan = document.getElementById('rotatingWisdom');
+
+    function updateWisdomRandom() {
+        const randomIndex = Math.floor(Math.random() * wisdomLibrary.length);
+        if (wisdomSpan) {
+            wisdomSpan.style.opacity = '0';
+            setTimeout(() => {
+                wisdomSpan.innerText = wisdomLibrary[randomIndex];
+                wisdomSpan.style.opacity = '1';
+            }, 150);
+        }
+    }
+    
+    function startWisdomRotation() {
+        if (wisdomInterval) clearInterval(wisdomInterval);
+        // 初始随机
+        updateWisdomRandom();
+        wisdomInterval = setInterval(() => {
+            updateWisdomRandom();
+        }, 38000);
+    }
+
+    // 轻触故事卡片增加细腻反馈
+    function addTileTouchEffect() {
+        const container = document.getElementById('storyScroll');
+        if (!container) return;
+        container.addEventListener('click', (e) => {
+            const tile = e.target.closest('.story-tile');
+            if (tile) {
+                tile.style.transform = 'scale(0.97)';
+                setTimeout(() => { tile.style.transform = ''; }, 120);
+            }
+        });
+    }
+
+    // 为三大丰碑添加微妙的悬浮触动感（仅优雅）
+    function addMonumentEffect() {
+        const blocks = document.querySelectorAll('.monument-block');
+        blocks.forEach(block => {
+            block.addEventListener('click', (e) => {
+                // 只是增加一点反馈，不跳转任何答题
+                block.style.transform = 'scale(0.99)';
+                setTimeout(() => { block.style.transform = ''; }, 150);
+            });
+        });
+    }
+
+    // 页面初始化
+    function initUniqueH5() {
+        renderStoryTiles();           // 填充横向廉洁国安画廊
+        startWisdomRotation();        // 启动格言轮转
+        addTileTouchEffect();
+        addMonumentEffect();
+
+        // 控制台原创标识 (思政正能量)
+        console.log("%c🇨🇳 信仰之路·清风安澜 | 原创思政H5 | 红色铸魂·廉洁固本·安邦基石", "color:#d15a3c; font-size:13px; font-weight:bold; background:#fff3e6; padding:4px 12px; border-radius:30px;");
+        
+        // 移动端视口适配
+        const setVH = () => {
+            let vh = window.innerHeight * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+        };
+        window.addEventListener('resize', setVH);
+        setVH();
+        
+        // 页面可见时刷新一次格言增强沉浸感
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                updateWisdomRandom();
+            }
+        });
+        
+        // 添加首屏边缘光晕
+        const hero = document.querySelector('.hero-vista');
+        if (hero) {
+            hero.style.transition = 'all 0.3s';
+        }
+    }
+    
+    initUniqueH5();
+    
+    // 触摸优化
+    if ('ontouchstart' in window) {
+        document.body.style.cursor = 'pointer';
+    }
+</script>
+</body>
+</html>
